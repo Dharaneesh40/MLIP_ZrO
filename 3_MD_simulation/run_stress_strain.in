@@ -1,0 +1,54 @@
+# LAMMPS script for stress-strain curve and Young's modulus of ZrO2 using MLIP-3
+
+units metal
+atom_style atomic
+boundary p p p
+
+read_data zro2.data
+
+pair_style mlip load_from=../potentials/zro_pot850.almtp
+pair_coeff * *
+
+neighbor        2.0 bin
+neigh_modify    delay 5
+
+# Define groups if needed
+group all type 1:2
+
+# Initial minimization
+minimize 1e-7 1e-8 1000 10000
+
+# Equilibration at 300 K
+fix 1 all nvt temp 300 300 0.1
+thermo 100
+thermo_style custom step temp pe etotal press lx ly lz
+
+# Run equilibration to initialize computes
+run 100000
+
+# Save initial cell length after equilibration
+variable init_lx equal lx
+
+# Compute stress
+compute stress all stress/atom NULL
+compute pxx all reduce sum c_stress[1]
+
+# Run one step to initialize compute values
+run 0
+
+# Now define variables that use computes
+variable strain equal (lx-v_init_lx)/v_init_lx
+variable stress_x equal c_pxx/vol
+
+# Print strain and stress to file
+fix 3 all print 100 "${strain} ${stress_x}" file stress_strain.txt screen no title "# Strain Stress_GPa"
+
+# Deformation for stress-strain curve (uniaxial strain along x)
+fix 2 all deform 1 x erate 0.001 units box remap x
+
+# Run deformation
+run 10000
+
+unfix 1
+unfix 2
+unfix 3

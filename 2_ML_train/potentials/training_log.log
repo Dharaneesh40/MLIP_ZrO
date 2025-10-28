@@ -1,0 +1,406 @@
+Selection data was not found in MTP and will be set
+Selection by neighborhoods is set
+Basic trainer initialization complete
+	auto-minmax-magmom = false
+	init_random = false
+	no_mindist_update = false
+	skip_preinit = false
+	iteration_limit = 100
+	weight_scaling = 1
+	weight_scaling_forces = 0
+	energy_weight = 1.000000
+	force_weight = 0.010000
+	penalty_weight = 0.000001
+	scale_by_force = 0.000000
+	select_factor = 1.000000
+	stress_weight = 0.001000
+	tolerance = 0.001000
+	log = stdout
+	save_to = zro_mlip/pot.almtp
+7935 configurations found in the training set
+Following atomic numbers will be added to the MTP potential: 0, 1
+Minimal interatomic distance in the training set is 0.0745175. MTP's mindist will be updated
+Rescaling...
+   scaling = 0.83333333, condition number = 1686.3523
+   scaling = 0.90909091, condition number = 96.937173
+   scaling = 1, condition number = 131.76642
+   scaling = 1.1, condition number = 159.3313
+   scaling = 1.2, condition number = 189.52635
+Rescaling to 0.90909091... done
+Rescaling...
+   scaling = 0.75757576, condition number = 75.871652
+   scaling = 0.82644628, condition number = 90.175401
+   scaling = 0.90909091, condition number = 108.99114
+   scaling = 1, condition number = 131.76641
+   scaling = 1.0909091, condition number = 156.7167
+Rescaling to 0.75757576... done
+Rescaling...
+   scaling = 0.63131313, condition number = 52.905316
+   scaling = 0.68870523, condition number = 62.821099
+   scaling = 0.75757576, condition number = 75.871652
+   scaling = 0.83333333, condition number = 91.674607
+   scaling = 0.90909091, condition number = 108.99114
+Rescaling to 0.63131313... done
+Rescaling...
+   scaling = 0.52609428, condition number = 37.003921
+   scaling = 0.57392103, condition number = 43.865162
+   scaling = 0.63131313, condition number = 52.905316
+   scaling = 0.69444444, condition number = 63.860708
+   scaling = 0.75757576, condition number = 75.871652
+Rescaling to 0.52609428... done
+Rescaling...
+   scaling = 0.4384119, condition number = 26.028275
+   scaling = 0.47826752, condition number = 30.758223
+   scaling = 0.52609428, condition number = 37.003921
+   scaling = 0.5787037, condition number = 44.58496
+   scaling = 0.63131313, condition number = 52.905316
+Rescaling to 0.4384119... done
+Rescaling...
+   scaling = 0.36534325, condition number = 18.499316
+   scaling = 0.39855627, condition number = 21.735935
+   scaling = 0.4384119, condition number = 26.028275
+   scaling = 0.48225309, condition number = 31.255047
+   scaling = 0.52609428, condition number = 37.003921
+Rescaling to 0.36534325... done
+Rescaling...
+   scaling = 0.30445271, condition number = 14.482499
+   scaling = 0.33213022, condition number = 15.579675
+   scaling = 0.36534325, condition number = 18.499316
+   scaling = 0.40187757, condition number = 22.076731
+   scaling = 0.4384119, condition number = 26.028275
+Rescaling to 0.30445271... done
+Rescaling...
+   scaling = 0.25371059, condition number = 12.988446
+   scaling = 0.27677519, condition number = 13.613933
+   scaling = 0.30445271, condition number = 14.482499
+   scaling = 0.33489798, condition number = 15.810645
+   scaling = 0.36534325, condition number = 18.499316
+Rescaling to 0.25371059... done
+Rescaling...
+   scaling = 0.21142549, condition number = 11.364043
+   scaling = 0.23064599, condition number = 12.492115
+   scaling = 0.25371059, condition number = 12.988446
+   scaling = 0.27908165, condition number = 13.682004
+   scaling = 0.30445271, condition number = 14.482499
+Rescaling to 0.21142549... done
+Rescaling...
+   scaling = 0.17618791, condition number = 7.8861409
+   scaling = 0.19220499, condition number = 9.3135809
+   scaling = 0.21142549, condition number = 11.364043
+   scaling = 0.23256804, condition number = 12.527329
+   scaling = 0.25371059, condition number = 12.988446
+Rescaling to 0.17618791... done
+Rescaling...
+   scaling = 0.14682326, condition number = 6.1558542
+   scaling = 0.16017083, condition number = 6.6816711
+   scaling = 0.17618791, condition number = 7.8861409
+   scaling = 0.1938067, condition number = 9.4697921
+   scaling = 0.21142549, condition number = 11.364043
+Rescaling to 0.14682326... done
+Rescaling...
+   scaling = 0.12235271, condition number = 8.2777855
+   scaling = 0.13347569, condition number = 7.1466913
+   scaling = 0.14682326, condition number = 6.1558542
+   scaling = 0.16150558, condition number = 6.7743141
+   scaling = 0.17618791, condition number = 7.8861409
+Rescaling to 0.14682326... done
+Pre-training started
+MTPR training started on 1 core(s)
+BFGS iter 0: f=748735
+BFGS iter 1: f=623112.53
+BFGS iter 2: f=408412.85
+BFGS iter 3: f=357759.35
+BFGS iter 4: f=336316.01
+BFGS iter 5: f=285577.63
+BFGS iter 6: f=249842.58
+BFGS iter 7: f=227097.12
+BFGS iter 8: f=201596.04
+BFGS iter 9: f=191724.75
+BFGS iter 10: f=180169.17
+BFGS iter 11: f=176375.06
+BFGS iter 12: f=170059.07
+BFGS iter 13: f=165508.89
+BFGS iter 14: f=161139.78
+BFGS iter 15: f=157259.38
+BFGS iter 16: f=152725.4
+BFGS iter 17: f=150439.51
+BFGS iter 18: f=147936.48
+BFGS iter 19: f=146238.39
+BFGS iter 20: f=144018.39
+BFGS iter 21: f=141095.1
+BFGS iter 22: f=139675.8
+BFGS iter 23: f=138416.95
+BFGS iter 24: f=136647.71
+BFGS iter 25: f=62694.899
+BFGS iter 26: f=56781.17
+BFGS iter 27: f=53911.87
+BFGS iter 28: f=48647.141
+BFGS iter 29: f=45926.749
+BFGS iter 30: f=43879.13
+BFGS iter 31: f=40253.474
+BFGS iter 32: f=38900.68
+BFGS iter 33: f=37007.047
+BFGS iter 34: f=34658.708
+BFGS iter 35: f=32623.397
+BFGS iter 36: f=31086.938
+BFGS iter 37: f=29908.168
+BFGS iter 38: f=28600.39
+BFGS iter 39: f=27701.772
+BFGS iter 40: f=26745.713
+BFGS iter 41: f=26466.748
+BFGS iter 42: f=26151.368
+BFGS iter 43: f=25784.351
+BFGS iter 44: f=25535.185
+BFGS iter 45: f=25445.38
+BFGS iter 46: f=25193.833
+BFGS iter 47: f=24851.594
+BFGS iter 48: f=24460.534
+BFGS iter 49: f=24161.912
+BFGS iter 50: f=23866.044
+BFGS iter 51: f=23455.161
+BFGS iter 52: f=23108.528
+BFGS iter 53: f=22663.8
+BFGS iter 54: f=22581.866
+BFGS iter 55: f=22339.258
+BFGS iter 56: f=21971.808
+BFGS iter 57: f=21411.436
+BFGS iter 58: f=20756.536
+BFGS iter 59: f=20391.678
+BFGS iter 60: f=20108.736
+BFGS iter 61: f=19882.865
+BFGS iter 62: f=19584.822
+BFGS iter 63: f=19262.003
+BFGS iter 64: f=18592.155
+BFGS iter 65: f=18169.158
+BFGS iter 66: f=17813.586
+BFGS iter 67: f=17460.622
+BFGS iter 68: f=17249.061
+BFGS iter 69: f=17063.142
+BFGS iter 70: f=12026.16
+BFGS iter 71: f=11733.344
+BFGS iter 72: f=11492.792
+BFGS iter 73: f=11374.192
+BFGS iter 74: f=11265.119
+step limit reached
+MTPR training ended
+Rescaling...
+   scaling = 0.12235271, condition number = 22.533251
+   scaling = 0.13347569, condition number = 21.668542
+   scaling = 0.14682326, condition number = 19.400974
+   scaling = 0.16150558, condition number = 17.421448
+   scaling = 0.17618791, condition number = 15.828926
+Rescaling to 0.17618791... done
+Rescaling...
+   scaling = 0.14682326, condition number = 19.400974
+   scaling = 0.16017083, condition number = 17.583521
+   scaling = 0.17618791, condition number = 15.828926
+   scaling = 0.1938067, condition number = 15.356155
+   scaling = 0.21142549, condition number = 15.290766
+Rescaling to 0.21142549... done
+Rescaling...
+   scaling = 0.17618791, condition number = 15.828926
+   scaling = 0.19220499, condition number = 15.364168
+   scaling = 0.21142549, condition number = 15.290766
+   scaling = 0.23256804, condition number = 15.259302
+   scaling = 0.25371059, condition number = 15.270433
+Rescaling to 0.23256804... done
+Rescaling...
+   scaling = 0.1938067, condition number = 15.356155
+   scaling = 0.21142549, condition number = 15.290766
+   scaling = 0.23256804, condition number = 15.259302
+   scaling = 0.25582484, condition number = 15.273665
+   scaling = 0.27908165, condition number = 15.333022
+Rescaling to 0.23256804... done
+Pre-training ended
+Iteration limit is 100
+Convergence tolerance is 0.001
+Energy weight: 1
+Force weight: 0.01
+Stress weight: 0.001
+MTPR training started on 1 core(s)
+BFGS iter 0: f=10955.82
+BFGS iter 1: f=10595.99
+BFGS iter 2: f=9876.3014
+BFGS iter 3: f=9577.9798
+BFGS iter 4: f=9310.3792
+BFGS iter 5: f=9142.6487
+BFGS iter 6: f=9018.5019
+BFGS iter 7: f=8852.7118
+BFGS iter 8: f=8631.053
+BFGS iter 9: f=8565.0907
+BFGS iter 10: f=8293.1666
+BFGS iter 11: f=8192.9106
+BFGS iter 12: f=8044.8014
+BFGS iter 13: f=7791.8242
+BFGS iter 14: f=7696.2787
+BFGS iter 15: f=7605.2552
+BFGS iter 16: f=7551.8672
+BFGS iter 17: f=7483.1585
+BFGS iter 18: f=7380.7239
+BFGS iter 19: f=7287.046
+BFGS iter 20: f=7169.9632
+BFGS iter 21: f=7097.0596
+BFGS iter 22: f=6969.8274
+BFGS iter 23: f=6832.7315
+BFGS iter 24: f=6649.7198
+BFGS iter 25: f=5461.4525
+BFGS iter 26: f=5324.4269
+BFGS iter 27: f=5282.5092
+BFGS iter 28: f=5107.6783
+BFGS iter 29: f=5061.4385
+BFGS iter 30: f=4939.634
+BFGS iter 31: f=4891.7718
+BFGS iter 32: f=4786.8667
+BFGS iter 33: f=4736.5069
+BFGS iter 34: f=4651.5754
+BFGS iter 35: f=4610.4802
+BFGS iter 36: f=4577.186
+BFGS iter 37: f=4532.5957
+BFGS iter 38: f=4509.4534
+BFGS iter 39: f=4489.1656
+BFGS iter 40: f=4464.1862
+BFGS iter 41: f=4446.4764
+BFGS iter 42: f=4426.6232
+BFGS iter 43: f=4391.3089
+BFGS iter 44: f=4356.6242
+BFGS iter 45: f=4304.7519
+BFGS iter 46: f=4262.8382
+BFGS iter 47: f=4200.8431
+BFGS iter 48: f=4162.0395
+BFGS iter 49: f=4091.4155
+BFGS iter 50: f=4027.136
+BFGS iter 51: f=4001.0966
+BFGS iter 52: f=3975.4905
+BFGS iter 53: f=3949.8058
+BFGS iter 54: f=3921.3369
+BFGS iter 55: f=3901.3048
+BFGS iter 56: f=3874.8685
+BFGS iter 57: f=3844.4173
+BFGS iter 58: f=3824.7122
+BFGS iter 59: f=3806.7051
+BFGS iter 60: f=3793.4327
+BFGS iter 61: f=3775.102
+BFGS iter 62: f=3746.3875
+BFGS iter 63: f=3723.4866
+BFGS iter 64: f=3708.8559
+BFGS iter 65: f=3663.7236
+BFGS iter 66: f=3644.342
+BFGS iter 67: f=3617.834
+BFGS iter 68: f=3568.0523
+BFGS iter 69: f=3534.1358
+BFGS iter 70: f=2917.5778
+BFGS iter 71: f=2903.5787
+BFGS iter 72: f=2851.2771
+BFGS iter 73: f=2830.9127
+BFGS iter 74: f=2810.2913
+BFGS iter 75: f=2791.1435
+BFGS iter 76: f=2783.8896
+BFGS iter 77: f=2780.9139
+BFGS iter 78: f=2775.903
+BFGS iter 79: f=2770.7804
+BFGS iter 80: f=2766.5537
+BFGS iter 81: f=2764.1411
+BFGS iter 82: f=2760.815
+BFGS iter 83: f=2754.7732
+BFGS iter 84: f=2752.8839
+BFGS iter 85: f=2746.157
+BFGS iter 86: f=2742.3358
+BFGS iter 87: f=2739.0076
+BFGS iter 88: f=2736.7036
+BFGS iter 89: f=2731.4348
+BFGS iter 90: f=2727.6777
+BFGS iter 91: f=2725.9151
+BFGS iter 92: f=2724.6017
+BFGS iter 93: f=2723.2737
+BFGS iter 94: f=2720.8878
+BFGS iter 95: f=2718.8053
+BFGS iter 96: f=2713.7358
+BFGS iter 97: f=2708.6703
+BFGS iter 98: f=2706.6916
+BFGS iter 99: f=2698.6783
+step limit reached
+MTPR training ended
+Rescaling...
+   scaling = 0.1938067, condition number = 19.068662
+   scaling = 0.21142549, condition number = 18.655137
+   scaling = 0.23256804, condition number = 20.028386
+   scaling = 0.25582484, condition number = 17.956558
+   scaling = 0.27908165, condition number = 17.732951
+Rescaling to 0.27908165... done
+Rescaling...
+   scaling = 0.23256804, condition number = 20.028386
+   scaling = 0.25371059, condition number = 17.980705
+   scaling = 0.27908165, condition number = 17.732951
+   scaling = 0.30698981, condition number = 17.54713
+   scaling = 0.33489798, condition number = 15.990971
+Rescaling to 0.33489798... done
+Rescaling...
+   scaling = 0.27908165, condition number = 17.732951
+   scaling = 0.30445271, condition number = 17.560932
+   scaling = 0.33489798, condition number = 15.990971
+   scaling = 0.36838777, condition number = 14.476873
+   scaling = 0.40187757, condition number = 13.261568
+Rescaling to 0.40187757... done
+Rescaling...
+   scaling = 0.33489798, condition number = 15.990971
+   scaling = 0.36534325, condition number = 14.600785
+   scaling = 0.40187757, condition number = 13.261568
+   scaling = 0.44206533, condition number = 12.093182
+   scaling = 0.48225309, condition number = 12.705559
+Rescaling to 0.44206533... done
+Rescaling...
+   scaling = 0.36838777, condition number = 14.476873
+   scaling = 0.40187757, condition number = 13.261568
+   scaling = 0.44206533, condition number = 12.093182
+   scaling = 0.48627186, condition number = 12.822683
+   scaling = 0.5304784, condition number = 14.155526
+Rescaling to 0.44206533... done
+_________________Errors report_________________
+Energy:
+	Errors checked for 7935 configurations
+	Maximal absolute difference = 660.076
+	Average absolute difference = 56.3193
+	RMS     absolute difference = 90.1863
+
+Energy per atom:
+	Errors checked for 7935 configurations
+	Maximal absolute difference = 60.7125
+	Average absolute difference = 2.19172
+	RMS     absolute difference = 3.2328
+
+Forces:
+	Errors checked for 214812 atoms
+	Maximal absolute difference = 4674.24
+	Average absolute difference = 44.9512
+	RMS     absolute difference = 94.0479
+	Max(ForceDiff) / Max(Force) = 0.0501342
+	RMS(ForceDiff) / RMS(Force) = 0.0295625
+
+Stresses (in energy units):
+	Errors checked for 32 configurations
+	Maximal absolute difference = 19845.9
+	Average absolute difference = 9406.81
+	RMS     absolute difference = 11007.9
+	Max(StresDiff) / Max(Stres) = 19.968
+	RMS(StresDiff) / RMS(Stres) = 25.7778
+
+Virial stresses (in pressure units):
+	Errors checked for 32 configurations
+	Maximal absolute difference = 1516.49
+	Average absolute difference = 580.518
+	RMS     absolute difference = 762.597
+	Max(StresDiff) / Max(Stres) = 33.6408
+	RMS(StresDiff) / RMS(Stres) = 33.0052
+_______________________________________________
+
+	batch_size = 9999
+	swap_limit = 0
+	weight_scaling = 2
+	energy_weight = 1.000000
+	force_weight = 0.000000
+	init_value = 0.000001
+	site_en_weight = 0.000000
+	stress_weight = 0.000000
+	threshold = 1.001000
+Selection: state saved to "zro_mlip/pot.almtp"
+training complete

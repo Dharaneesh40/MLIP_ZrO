@@ -1,0 +1,120 @@
+# LAMMPS input: RDF for ZrO2 at 1200 K using MLIP
+# Assumes atom type 1 = Zr, type 2 = O
+
+# -----------------------
+# Initialization
+# -----------------------
+units            metal
+boundary         p p p           # use periodic in all directions for RDF
+atom_style       atomic
+processors       * * 1
+
+variable         T equal 2500.0
+variable         T_start equal 10.0      # Start temp for ramping
+variable         tdamp equal 0.1
+variable         seed index 826626413
+
+# -----------------------
+# System / atoms
+# -----------------------
+read_data        zro2.data
+
+# -----------------------
+# Potential (MLIP)
+# -----------------------
+pair_style       mlip load_from=../potentials/zro_pot850.almtp
+pair_coeff       * *
+
+# -----------------------
+# MINIMIZATION
+# -----------------------
+# Relax the initial structure to 0 K
+thermo           100
+thermo_style     custom step temp pe press
+minimize         1.0e-10 1.0e-10 5000 10000
+
+# -----------------------
+# Neighbor settings / timestep
+# -----------------------
+neighbor         3.0 bin
+neigh_modify     every 1 delay 5 check yes
+timestep         0.001           # ps (metal units) - 1 fs
+
+# -----------------------
+# Initial velocities & groups
+# -----------------------
+reset_timestep   0
+# create Maxwellian velocities from low temp
+velocity         all create ${T_start} ${seed} dist gaussian
+
+# -----------------------
+# Thermostat / integrator
+# -----------------------
+# Equilibrate with NVT, RAMPING temperature from T_start to T
+fix              eqnvt all nvt temp ${T_start} ${T} ${tdamp}
+
+thermo_style     custom step temp etotal press
+thermo           1000
+thermo_modify    lost error
+
+# Optional dump for visualization
+dump             traj all custom 1000 dump.zro2 id type x y z
+
+# -----------------------
+# Equilibration run (now includes heating)
+# -----------------------
+variable         eq_steps equal 100000     # 100 ps
+run              ${eq_steps}
+
+# Unfix and refix NVT to hold at the target T
+unfix            eqnvt
+fix              eqnvt all nvt temp ${T} ${T} ${tdamp}
+
+# Must undump 'traj' before resetting timestep
+undump           traj
+
+reset_timestep   0
+
+# -----------------------
+# RDF setup (ALTERNATIVE METHOD)
+# -----------------------
+variable         nbins equal 200
+variable         rcut equal 12.0
+
+# --- THIS IS THE FIX ---
+# The RDF cutoff (12.0) + neighbor skin (3.0) = 15.0
+# The pair_style (MLIP) cutoff is smaller, causing an error.
+# This command forces LAMMPS to communicate ghost atoms out to 15.1 Å.
+comm_modify      cutoff 15.1
+# -----------------------
+
+# --- Define 3 separate computes, one for each pair ---
+compute   c_ZrZr all rdf ${nbins} 1 1 cutoff ${rcut}
+compute   c_ZrO  all rdf ${nbins} 1 2 cutoff ${rcut}
+compute   c_OO   all rdf ${nbins} 2 2 cutoff ${rcut}
+
+# --- Define 3 separate fixes, averaging over the ENTIRE run ---
+# Parameters: Nevery=2, Nrepeat=100000, Nfreq=200000
+# (Nfreq = Nevery * Nrepeat = production_steps)
+fix         f_ZrZr all ave/time 2 100000 200000 c_c_ZrZr[*] file rdf_ZrZr.dat mode vector
+fix         f_ZrO  all ave/time 2 100000 200000 c_c_ZrO[*]  file rdf_ZrO.dat  mode vector
+fix         f_OO   all ave/time 2 100000 200000 c_c_OO[*]   file rdf_OO.dat   mode vector
+
+# -----------------------
+# Production run (sampling) for RDF
+# -----------------------
+variable         production_steps equal 200000   # 200 ps of sampling
+run              ${production_steps}
+
+# -----------------------
+# Clean up
+# -----------------------
+unfix            eqnvt
+# --- Unfix all 3 RDF fixes ---
+unfix            f_ZrZr
+unfix            f_ZrO
+unfix            f_OO
+
+write_data       zro2_after_rdf.data
+
+# End of input
